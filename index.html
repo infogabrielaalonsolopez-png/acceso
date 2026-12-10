@@ -92,15 +92,6 @@
   }
   input::placeholder{color:#8F8172}
   input:focus{border-color:var(--latte);box-shadow:0 0 0 4px rgba(215,194,163,.18)}
-  .phone{display:grid;grid-template-columns:auto 1fr;gap:10px}
-  .phone select{
-    font:inherit;font-size:16px;color:var(--white);cursor:pointer;
-    background:rgba(12,9,7,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D7C2A3' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/14px;
-    border:1.5px solid rgba(215,194,163,.22);border-radius:16px;padding:17px 34px 17px 14px;outline:none;
-    -webkit-appearance:none;appearance:none;
-  }
-  .phone select:focus{border-color:var(--latte);box-shadow:0 0 0 4px rgba(215,194,163,.18)}
-  .phone select option{color:#111;background:#fff}
   .hint{margin-top:9px;font-size:14px;color:#BFAF99}
   .btn{
     width:100%;margin-top:6px;border:0;cursor:pointer;border-radius:16px;padding:19px 20px;
@@ -193,7 +184,7 @@
     <!-- ===== FORMULARIO CONECTADO A BREVO =====
          Estructura que necesita el script de Brevo (ids sib-form-container, sib-container,
          sib-form, error-message, success-message). No cambiar esos ids ni el action.
-         Campos de Brevo: NOMBRE, EMAIL, SMS + SMS__COUNTRY_CODE. -->
+         Campos de Brevo: NOMBRE y EMAIL. Formulario sin email de confirmación. -->
     <div class="card" id="acceso">
       <div id="sib-form-container" class="sib-form-container">
         <h2>Rellena el formulario y consigue todos los beneficios al instante</h2>
@@ -225,44 +216,6 @@
                 <div class="entry__field">
                   <input class="input" type="email" id="EMAIL" name="EMAIL" autocomplete="email" placeholder="nombre@ejemplo.com" data-required="true" required>
                 </div>
-                <div class="entry__error entry__error--primary"></div>
-              </div>
-            </div>
-
-            <div class="field sib-input sib-form-block">
-              <div class="form__entry entry_block">
-                <label for="SMS" class="entry__label">Número de teléfono</label>
-                <div class="phone">
-                  <select name="SMS__COUNTRY_CODE" id="SMS__COUNTRY_CODE" aria-label="Prefijo del país">
-                    <option value="+34" selected>🇪🇸 +34</option>
-                    <option value="+52">🇲🇽 +52</option>
-                    <option value="+54">🇦🇷 +54</option>
-                    <option value="+57">🇨🇴 +57</option>
-                    <option value="+56">🇨🇱 +56</option>
-                    <option value="+51">🇵🇪 +51</option>
-                    <option value="+593">🇪🇨 +593</option>
-                    <option value="+58">🇻🇪 +58</option>
-                    <option value="+598">🇺🇾 +598</option>
-                    <option value="+595">🇵🇾 +595</option>
-                    <option value="+591">🇧🇴 +591</option>
-                    <option value="+506">🇨🇷 +506</option>
-                    <option value="+507">🇵🇦 +507</option>
-                    <option value="+502">🇬🇹 +502</option>
-                    <option value="+1">🇩🇴 +1</option>
-                    <option value="+1">🇺🇸 +1</option>
-                    <option value="+351">🇵🇹 +351</option>
-                    <option value="+376">🇦🇩 +376</option>
-                    <option value="+33">🇫🇷 +33</option>
-                    <option value="+39">🇮🇹 +39</option>
-                    <option value="+49">🇩🇪 +49</option>
-                    <option value="+44">🇬🇧 +44</option>
-                    <option value="+41">🇨🇭 +41</option>
-                    <option value="+32">🇧🇪 +32</option>
-                    <option value="+31">🇳🇱 +31</option>
-                  </select>
-                  <input class="input" type="tel" id="SMS" name="SMS" inputmode="tel" autocomplete="tel-national" placeholder="600 000 000" required>
-                </div>
-                <p class="hint">Elige el prefijo de tu país y escribe tu número.</p>
                 <div class="entry__error entry__error--primary"></div>
               </div>
             </div>
@@ -302,18 +255,6 @@
   window.REQUIRED_MULTISELECT_MESSAGE = 'Selecciona al menos una opción';
   window.translation = { common: { selectedList: '{quantity} lista seleccionada', selectedLists: '{quantity} listas seleccionadas', selectedOption: '{quantity} seleccionado', selectedOptions: '{quantity} seleccionados' } };
   var AUTOHIDE = Boolean(0);
-</script>
-<script>
-  /* Limpia el teléfono antes de enviarlo a Brevo: solo cifras, sin el prefijo repetido ni 00 delante */
-  document.addEventListener('submit', function (e) {
-    if (!e.target || e.target.id !== 'sib-form') return;
-    var tel = document.getElementById('SMS');
-    var code = document.getElementById('SMS__COUNTRY_CODE').value.replace(/\D/g, '');
-    var n = tel.value.replace(/\D/g, '');
-    if (n.indexOf('00') === 0) n = n.slice(2);
-    if (n.indexOf(code) === 0 && n.length > code.length + 6) n = n.slice(code.length);
-    tel.value = n;
-  }, true);
 </script>
 <script>
   /* Tras un registro correcto en Brevo, lleva a la persona al grupo de WhatsApp */
