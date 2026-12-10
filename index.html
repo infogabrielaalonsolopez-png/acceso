@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#F3ECE1">
+<title>Business Diamond · Acceso gratuito</title>
+<meta name="description" content="Rellena el formulario y consigue acceso inmediato al Intensivo de 14 días de Marca Personal y Ventas, la Comunidad de Alto Valor y el sorteo de una Sesión 1:1 de Claridad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@800;900&family=Inter:wght@400;500&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F6F0E6;      /* fondo claro */
+    --sand:#E9DDCB;       /* beige */
+    --latte:#D7C2A3;      /* marrón muy claro */
+    --caramel:#A9773F;    /* marrón acento (palabra destacada) */
+    --mocha:#6E4E31;      /* marrón medio */
+    --espresso:#1C1612;   /* casi negro cálido */
+    --ink:#111111;        /* negro */
+    --white:#FFFFFF;
+    --muted:#6F6458;
+    --line:rgba(17,17,17,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;background:var(--cream)}
+  body{
+    min-height:100vh;color:var(--ink);
+    font-family:Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;
+    background:
+      radial-gradient(70vw 60vh at 78% 42%, rgba(215,194,163,.55), transparent 65%),
+      radial-gradient(60vw 50vh at 5% 100%, rgba(233,221,203,.9), transparent 70%),
+      linear-gradient(160deg,#FBF8F3 0%,var(--cream) 50%,#EFE5D6 100%);
+  }
+  .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+
+  /* ---------- Header ---------- */
+  header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:22px 0;border-bottom:1px solid var(--line)}
+  .logo{display:flex;align-items:center;gap:12px;font-family:Nunito,sans-serif;font-weight:900;font-size:15px;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;color:var(--ink)}
+  .logo svg{width:32px;height:32px;flex-shrink:0}
+  .logo b{color:var(--caramel);font-weight:900}
+  .pill{
+    font-family:Nunito,sans-serif;font-weight:900;font-size:15px;color:var(--ink);text-decoration:none;white-space:nowrap;
+    padding:12px 20px;border-radius:999px;border:1.5px solid rgba(17,17,17,.18);background:rgba(255,255,255,.55);
+    transition:background .2s,color .2s,border-color .2s;
+  }
+  .pill:hover{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+
+  /* ---------- Layout ---------- */
+  main{display:grid;gap:40px;padding:48px 0 64px}
+
+  .eyebrow{display:flex;align-items:center;gap:14px;color:var(--caramel);font-family:Nunito,sans-serif;font-weight:900;font-size:15.5px}
+  .eyebrow::before{content:"";width:26px;height:3px;border-radius:2px;background:var(--caramel);flex-shrink:0}
+
+  h1{
+    font-family:"Inter Tight",Inter,sans-serif;font-weight:900;color:var(--ink);
+    font-size:clamp(62px,17vw,128px);line-height:.9;letter-spacing:-.075em;
+    margin:28px 0 26px;
+  }
+  h1 .hl{color:var(--caramel)}
+
+  .sub{font-size:19px;line-height:1.55;color:var(--muted)}
+
+  /* ---------- Beneficios ---------- */
+  .list{margin-top:34px;border-top:1px solid var(--line)}
+  .item{display:flex;align-items:center;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+  .ibox{
+    width:58px;height:58px;flex-shrink:0;border-radius:15px;display:grid;place-items:center;
+    background:var(--white);border:1.5px solid rgba(169,119,63,.25);color:var(--mocha);
+    box-shadow:0 6px 18px -10px rgba(110,78,49,.35);
+  }
+  .ibox svg{width:26px;height:26px}
+  .item p{font-family:Nunito,sans-serif;font-weight:900;font-size:18px;line-height:1.3;color:var(--ink)}
+
+  /* ---------- Formulario ---------- */
+  .card{
+    position:relative;border-radius:30px;padding:34px 26px 30px;color:var(--cream);
+    background:linear-gradient(180deg,#4A3826 0%,#2A2019 45%,var(--espresso) 100%);
+    border:1.5px solid rgba(215,194,163,.30);
+    box-shadow:0 40px 80px -36px rgba(28,22,18,.55), inset 0 1px 0 rgba(255,255,255,.10);
+  }
+  .card h2{
+    font-family:"Inter Tight",Inter,sans-serif;font-weight:900;color:var(--white);
+    font-size:clamp(30px,8.4vw,42px);line-height:1.04;letter-spacing:-.055em;margin-bottom:28px;
+  }
+  label{display:block;font-family:Nunito,sans-serif;font-weight:900;font-size:16px;margin-bottom:10px;color:var(--sand)}
+  .field{margin-bottom:20px}
+  input{
+    width:100%;font:inherit;font-size:17px;color:var(--white);
+    background:rgba(12,9,7,.55);border:1.5px solid rgba(215,194,163,.22);border-radius:16px;padding:17px 18px;outline:none;
+    transition:border-color .2s, box-shadow .2s;
+  }
+  input::placeholder{color:#8F8172}
+  input:focus{border-color:var(--latte);box-shadow:0 0 0 4px rgba(215,194,163,.18)}
+  .phone{display:grid;grid-template-columns:auto 1fr;gap:10px}
+  .phone select{
+    font:inherit;font-size:16px;color:var(--white);cursor:pointer;
+    background:rgba(12,9,7,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D7C2A3' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/14px;
+    border:1.5px solid rgba(215,194,163,.22);border-radius:16px;padding:17px 34px 17px 14px;outline:none;
+    -webkit-appearance:none;appearance:none;
+  }
+  .phone select:focus{border-color:var(--latte);box-shadow:0 0 0 4px rgba(215,194,163,.18)}
+  .phone select option{color:#111;background:#fff}
+  .hint{margin-top:9px;font-size:14px;color:#BFAF99}
+  .btn{
+    width:100%;margin-top:6px;border:0;cursor:pointer;border-radius:16px;padding:19px 20px;
+    font-family:Nunito,sans-serif;font-weight:900;font-size:19px;color:var(--ink);
+    background:linear-gradient(180deg,#F5EADB 0%,var(--latte) 100%);
+    box-shadow:0 12px 30px -12px rgba(215,194,163,.55), inset 0 1px 0 rgba(255,255,255,.7);
+    transition:transform .15s, filter .2s;
+  }
+  .btn:hover{transform:translateY(-1px);filter:brightness(1.05)}
+  .privacy{display:flex;gap:12px;margin-top:22px;font-size:14px;line-height:1.5;color:#BFAF99}
+  .privacy svg{width:18px;height:18px;flex-shrink:0;margin-top:2px}
+
+
+  /* ---------- Estados del formulario Brevo ---------- */
+  .input--hidden{display:none!important}
+  .sib-form-message-panel{display:none;border-radius:14px;padding:14px 16px;margin:0 0 20px;font-size:15px;line-height:1.45}
+  .sib-form-message-panel--active{display:block}
+  .bd-msg--ok{background:rgba(215,194,163,.16);border:1px solid rgba(215,194,163,.45);color:#F5EADB}
+  .bd-msg--error{background:rgba(190,80,60,.16);border:1px solid rgba(220,120,100,.5);color:#F7D6CC}
+  .entry__error{display:none;margin-top:8px;font-size:14px;color:#F2B8A8}
+  .entry__error:not(:empty){display:block}
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px}
+  .btn .icon{width:18px;height:18px;fill:currentColor;animation:bdspin 1s linear infinite}
+  .sib-hide-loader-icon{display:none!important}
+  .btn[disabled]{opacity:.75;cursor:wait}
+  @keyframes bdspin{to{transform:rotate(360deg)}}
+
+  footer{border-top:1px solid var(--line);padding:24px 0 34px;text-align:center;font-size:12.5px;color:#9A8D7E;letter-spacing:.14em;text-transform:uppercase}
+
+  @media (max-width:420px){
+    .logo{font-size:12.5px;letter-spacing:.12em;gap:9px}
+    .logo svg{width:27px;height:27px}
+    .pill{font-size:13.5px;padding:10px 15px}
+  }
+  @media (min-width:960px){
+    .wrap{padding:0 48px}
+    main{grid-template-columns:minmax(0,1.6fr) minmax(0,.95fr);gap:64px;align-items:center;padding:90px 0 100px}
+    h1{font-size:min(6.6vw,112px)}
+    h1 .ln{display:block;white-space:nowrap}
+    .card h2{font-size:clamp(30px,2.6vw,40px)}
+    .card{padding:44px 40px 38px}
+    .sub{font-size:21px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M8 6h16l6 7.5L16 28 2 13.5 8 6Z" fill="#A9773F" fill-opacity=".12" stroke="#A9773F" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M2 13.5h28M12 6l4 22M20 6l-4 22M8 6l4 7.5M24 6l-4 7.5M16 6l-4 7.5M16 6l4 7.5" stroke="#A9773F" stroke-width="1.1" stroke-linejoin="round" opacity=".8"/>
+      </svg>
+      <span>Business <b>Diamond</b></span>
+    </div>
+    <a href="#acceso" class="pill">Acceso gratuito</a>
+  </header>
+
+  <main>
+    <div>
+      <div class="eyebrow">Rellena el formulario y consigue tus regalos</div>
+
+      <h1><span class="ln">Marca personal</span> <span class="ln">que <span class="hl">vende.</span></span></h1>
+
+      <p class="sub">Rellena el formulario y consigue acceso inmediato a:</p>
+
+      <div class="list">
+        <div class="item">
+          <div class="ibox">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 7h14M5 12h10M5 17h7"/></svg>
+          </div>
+          <p>Acceso al Intensivo de 14 días de Marca Personal y Ventas GRATIS</p>
+        </div>
+        <div class="item">
+          <div class="ibox">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0M16 5a3.2 3.2 0 0 1 0 6M18 14.5a5.5 5.5 0 0 1 2.5 5"/></svg>
+          </div>
+          <p>Comunidad de Alto Valor</p>
+        </div>
+        <div class="item">
+          <div class="ibox">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="5.5"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></svg>
+          </div>
+          <p>Sorteo de una Sesión 1:1 de Claridad</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== FORMULARIO CONECTADO A BREVO =====
+         Estructura que necesita el script de Brevo (ids sib-form-container, sib-container,
+         sib-form, error-message, success-message). No cambiar esos ids ni el action.
+         Campos de Brevo: NOMBRE, EMAIL, SMS + SMS__COUNTRY_CODE. -->
+    <div class="card" id="acceso">
+      <div id="sib-form-container" class="sib-form-container">
+        <h2>Rellena el formulario y consigue todos los beneficios al instante</h2>
+
+        <div id="error-message" class="sib-form-message-panel bd-msg bd-msg--error" role="alert" aria-atomic="true">
+          <span class="sib-form-message-panel__inner-text">No hemos podido validar tu registro. Revisa los datos e inténtalo de nuevo.</span>
+        </div>
+        <div id="success-message" class="sib-form-message-panel bd-msg bd-msg--ok" role="status" aria-atomic="true">
+          <span class="sib-form-message-panel__inner-text">¡Listo! Te llevamos a la comunidad de WhatsApp…</span>
+        </div>
+
+        <div id="sib-container">
+          <form id="sib-form" method="POST" data-type="subscription"
+                action="https://4695339a.sibforms.com/serve/MUIFAMEsT_NHZ95rNhzYDraYzdzdrU6EVoaIffCzOrGYg09d-YYTAmloo-R9WB3jXwd7khqSLuS9w1g40T1q1feBT3uo6mpeQeHIqdfP1L778b8MzVdLMzePH1_i5rSOO1PUiYnQWul5fFXzLk8Z8UwZtpLcCxE8Z3OQrPhbI0RlBiB_tNrMFu8bGxh1ysgQiYw7EHVuOvhAibTM">
+
+            <div class="field sib-input sib-form-block">
+              <div class="form__entry entry_block">
+                <label for="NOMBRE" class="entry__label">Nombre y apellido</label>
+                <div class="entry__field">
+                  <input class="input" type="text" id="NOMBRE" name="NOMBRE" maxlength="200" autocomplete="name" placeholder="Tu nombre y apellido" required>
+                </div>
+                <div class="entry__error entry__error--primary"></div>
+              </div>
+            </div>
+
+            <div class="field sib-input sib-form-block">
+              <div class="form__entry entry_block">
+                <label for="EMAIL" class="entry__label" data-required="*">Correo electrónico</label>
+                <div class="entry__field">
+                  <input class="input" type="email" id="EMAIL" name="EMAIL" autocomplete="email" placeholder="nombre@ejemplo.com" data-required="true" required>
+                </div>
+                <div class="entry__error entry__error--primary"></div>
+              </div>
+            </div>
+
+            <div class="field sib-input sib-form-block">
+              <div class="form__entry entry_block">
+                <label for="SMS" class="entry__label">Número de teléfono</label>
+                <div class="phone">
+                  <select name="SMS__COUNTRY_CODE" id="SMS__COUNTRY_CODE" aria-label="Prefijo del país">
+                    <option value="+34" selected>🇪🇸 +34</option>
+                    <option value="+52">🇲🇽 +52</option>
+                    <option value="+54">🇦🇷 +54</option>
+                    <option value="+57">🇨🇴 +57</option>
+                    <option value="+56">🇨🇱 +56</option>
+                    <option value="+51">🇵🇪 +51</option>
+                    <option value="+593">🇪🇨 +593</option>
+                    <option value="+58">🇻🇪 +58</option>
+                    <option value="+598">🇺🇾 +598</option>
+                    <option value="+595">🇵🇾 +595</option>
+                    <option value="+591">🇧🇴 +591</option>
+                    <option value="+506">🇨🇷 +506</option>
+                    <option value="+507">🇵🇦 +507</option>
+                    <option value="+502">🇬🇹 +502</option>
+                    <option value="+1">🇩🇴 +1</option>
+                    <option value="+1">🇺🇸 +1</option>
+                    <option value="+351">🇵🇹 +351</option>
+                    <option value="+376">🇦🇩 +376</option>
+                    <option value="+33">🇫🇷 +33</option>
+                    <option value="+39">🇮🇹 +39</option>
+                    <option value="+49">🇩🇪 +49</option>
+                    <option value="+44">🇬🇧 +44</option>
+                    <option value="+41">🇨🇭 +41</option>
+                    <option value="+32">🇧🇪 +32</option>
+                    <option value="+31">🇳🇱 +31</option>
+                  </select>
+                  <input class="input" type="tel" id="SMS" name="SMS" inputmode="tel" autocomplete="tel-national" placeholder="600 000 000" required>
+                </div>
+                <p class="hint">Elige el prefijo de tu país y escribe tu número.</p>
+                <div class="entry__error entry__error--primary"></div>
+              </div>
+            </div>
+
+            <div class="sib-form-block">
+              <button class="btn sib-form-block__button sib-form-block__button-with-loader" form="sib-form" type="submit">
+                <svg class="icon clickable__icon progress-indicator__icon sib-hide-loader-icon" viewBox="0 0 512 512" aria-hidden="true"><path d="M460.116 373.846l-20.823-12.022c-5.541-3.199-7.54-10.159-4.663-15.874 30.137-59.886 28.343-131.652-5.386-189.946-33.641-58.394-94.896-95.833-161.827-99.676C261.028 55.961 256 50.751 256 44.352V20.309c0-6.904 5.808-12.337 12.703-11.982 83.556 4.306 160.163 50.864 202.11 123.677 42.063 72.696 44.079 162.316 6.031 236.832-3.14 6.148-10.75 8.461-16.728 5.01z"/></svg>
+                Entrar gratis
+              </button>
+            </div>
+
+            <input type="text" name="email_address_check" value="" class="input--hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input type="hidden" name="locale" value="es">
+          </form>
+        </div>
+
+        <p class="privacy">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          Business Diamond usa estos datos para gestionar el acceso y el sorteo. Puedes pedir que se eliminen respondiendo a cualquiera de nuestros emails.
+        </p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<footer>Claridad · Estructura · Expansión</footer>
+
+<!-- Brevo: mensajes y script oficial -->
+<script>
+  window.REQUIRED_CODE_ERROR_MESSAGE = 'Elige un código de país';
+  window.LOCALE = 'es';
+  window.EMAIL_INVALID_MESSAGE = window.SMS_INVALID_MESSAGE = "Revisa el formato del campo e inténtalo de nuevo.";
+  window.REQUIRED_ERROR_MESSAGE = "Este campo no puede quedarse vacío.";
+  window.GENERIC_INVALID_MESSAGE = "Revisa el formato del campo e inténtalo de nuevo.";
+  window.INVALID_NUMBER = "Revisa el formato del campo e inténtalo de nuevo.";
+  window.INVALID_DATE = "Introduce una fecha válida";
+  window.REQUIRED_MULTISELECT_MESSAGE = 'Selecciona al menos una opción';
+  window.translation = { common: { selectedList: '{quantity} lista seleccionada', selectedLists: '{quantity} listas seleccionadas', selectedOption: '{quantity} seleccionado', selectedOptions: '{quantity} seleccionados' } };
+  var AUTOHIDE = Boolean(0);
+</script>
+<script>
+  /* Limpia el teléfono antes de enviarlo a Brevo: solo cifras, sin el prefijo repetido ni 00 delante */
+  document.addEventListener('submit', function (e) {
+    if (!e.target || e.target.id !== 'sib-form') return;
+    var tel = document.getElementById('SMS');
+    var code = document.getElementById('SMS__COUNTRY_CODE').value.replace(/\D/g, '');
+    var n = tel.value.replace(/\D/g, '');
+    if (n.indexOf('00') === 0) n = n.slice(2);
+    if (n.indexOf(code) === 0 && n.length > code.length + 6) n = n.slice(code.length);
+    tel.value = n;
+  }, true);
+</script>
+<script>
+  /* Tras un registro correcto en Brevo, lleva a la persona al grupo de WhatsApp */
+  (function () {
+    var COMUNIDAD = 'https://chat.whatsapp.com/ESaa7omETGPIpSd4PTTQCF';
+    var ok = document.getElementById('success-message');
+    var done = false;
+    function irAComunidad() {
+      if (done) return; done = true;
+      setTimeout(function () { window.location.href = COMUNIDAD; }, 900);
+    }
+    new MutationObserver(function () {
+      if (ok.classList.contains('sib-form-message-panel--active') || getComputedStyle(ok).display !== 'none') irAComunidad();
+    }).observe(ok, { attributes: true, attributeFilter: ['class', 'style'] });
+  })();
+</script>
+<script defer src="https://sibforms.com/forms/end-form/build/main.js"></script>
+</body>
+</html>
