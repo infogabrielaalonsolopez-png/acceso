@@ -193,7 +193,7 @@
           <span class="sib-form-message-panel__inner-text">No hemos podido validar tu registro. Revisa los datos e inténtalo de nuevo.</span>
         </div>
         <div id="success-message" class="sib-form-message-panel bd-msg bd-msg--ok" role="status" aria-atomic="true">
-          <span class="sib-form-message-panel__inner-text">¡Listo! Te he enviado el acceso al intensivo a tu email. Ahora te llevamos a la comunidad de WhatsApp…</span>
+          <span class="sib-form-message-panel__inner-text">¡Listo! Te llevamos a la comunidad de WhatsApp…</span>
         </div>
 
         <div id="sib-container">
@@ -264,7 +264,7 @@
     var done = false;
     function irAComunidad() {
       if (done) return; done = true;
-      setTimeout(function () { window.location.href = COMUNIDAD; }, 1800);
+      setTimeout(function () { window.location.href = COMUNIDAD; }, 1200);
     }
     new MutationObserver(function () {
       if (ok.classList.contains('sib-form-message-panel--active') || getComputedStyle(ok).display !== 'none') irAComunidad();
